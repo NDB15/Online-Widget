@@ -1,0 +1,116 @@
+.app-launcher {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header h1 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #007AFF, #5AC8FA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px;
+  border-radius: 16px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.nav-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, #007AFF, #5AC8FA);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.app-content {
+  min-height: calc(100vh - 120px);
+}
+
+/* Safe area support for iPhone */
+@supports (padding: env(safe-area-inset-top)) {
+  .app-header {
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-left: calc(20px + env(safe-area-inset-left));
+    padding-right: calc(20px + env(safe-area-inset-right));
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 16px;
+  }
+  
+  .app-header h1 {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  
+  .nav-tabs {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  
+  .nav-tab {
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+}
+
+/* Widget mode styles */
+@media (max-width: 400px) and (max-height: 200px) {
+  .app-launcher {
+    background: transparent;
+  }
+  
+  .app-header {
+    display: none;
+  }
+  
+  .app-content {
+    min-height: auto;
+  }
+}

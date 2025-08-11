@@ -1,0 +1,51 @@
+Online — iOS Home Screen Widget + Web‑Native App
+
+
+Long Summary
+Overview
+Online is a Web‑Native mobile app (React + Vite + TypeScript) packaged with Capacitor for iOS. The project includes a native WidgetKit extension that surfaces a medium widget matching the in‑app “MediumWidget” design. The widget displays the user’s avatar, name, and status on the Home Screen and deep‑links back into the app.
+
+Goals
+- Deliver a native‑feeling iOS experience while keeping fast browser‑grade iteration.
+- Let users add a medium widget that reflects their current profile at a glance.
+- Keep the widget visuals consistent with the app’s gradient themes.
+- Provide a simple, reliable data flow between the app and the widget.
+
+Architecture & Data Flow
+- Web‑Native App: React 18/TypeScript with Vite HMR, running in a Capacitor WebView.
+- Native Integrations: Capacitor (core/cli/ios) with Camera and Filesystem plugins; custom native plugin (WidgetBridgePlugin) for widget updates; URL scheme friendwidget:// for lightweight deep links.
+- App → Widget Sync:
+  1) User edits profile and taps Save in the app.
+  2) The web layer fires updateWidget(...) (deep link) and saveWidgetData(...) (native plugin).
+  3) AppDelegate/WidgetBridgePlugin persist name, status, theme to shared UserDefaults in the App Group (group.com.friendwidget.app) and write avatar.jpg to the shared container.
+  4) WidgetCenter.reloadAllTimelines() refreshes the widget.
+- Widget Read Path: The WidgetKit extension reads name/status/theme from the App Group defaults and loads avatar.jpg from the shared container.
+
+Widget Details
+- Technology: WidgetKit + SwiftUI.
+- Family: systemMedium only (focused design parity with the app’s MediumWidget component).
+- Visuals: Static SwiftUI gradients mapped from CSS themes (e.g., gradient‑ocean‑blue, gradient‑purple‑dreams, etc.). Animations are avoided due to WidgetKit constraints.
+- Interaction: Tapping the widget deep‑links into the app.
+- Timeline Policy: Periodic refresh (e.g., ~15 minutes) plus on‑demand reload when app data changes.
+
+Notable Features Implemented
+- Native Photo Picker: Uses Capacitor Camera to capture or select photos; chosen image becomes the avatar and is persisted for the widget.
+- Live Reload: iOS build points to the Vite dev server (http://localhost:3004) for instant UI updates during development.
+- App Groups: Shared storage for cross‑target communication between the app and the widget.
+- Custom Native Bridge: WidgetBridgePlugin persists data and triggers WidgetKit timeline reloads from JavaScript.
+
+Tech Stack
+- Frontend: React + Vite + TypeScript, mobile‑first CSS.
+- Native Packaging: Capacitor 7 (iOS platform).
+- iOS Widget: WidgetKit + SwiftUI, App Groups.
+- Plugins: @capacitor/camera, @capacitor/filesystem, custom WidgetBridgePlugin.
+
+Developer Experience
+- Fast iteration with Vite HMR inside the iOS Simulator.
+- CocoaPods managed native dependencies; project configured to allow Pods script phases.
+- Clear separation of concerns: web UI for speed, thin native surfaces for platform features.
+
+Result
+- A cohesive iOS experience: a Web‑Native app with a matching Home Screen medium widget.
+- Consistent visuals and data across app and widget.
+- A pragmatic bridge between web and native that keeps iteration fast without sacrificing platform features.
